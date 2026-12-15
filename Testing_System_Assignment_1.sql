@@ -1,11 +1,12 @@
 create database testing_system;
 use testing_system;
+-- drop database if exists testing_symtem;
 
 create table Department(
-	Department_id int auto_increment primary key,
-	Department_name varchar(100)	
+	DepartmentID int auto_increment primary key,
+	DepartmentName varchar(100)	
 );
-insert into Department(Department_name)
+insert into Department(DepartmentName)
 values ('Design'),('Sales'),('Marketing'),('IT');
 
 select * from Department; 	 
@@ -16,24 +17,24 @@ select * from Department;
 
 
 create table `Position`(
-	Position_id int auto_increment primary key,
-    Position_name varchar(100)
+	PositionID int auto_increment primary key,
+    PositionName varchar(100)
 );
-insert into `Position`(Position_name)
+insert into `Position`(PositionName)
 values ('Dev'), ('Test'), ('Scrum Master'), ('PM');
 
 -- select * from `Position`;
 
 create table `Account`(
-	Account_id int auto_increment primary key,
+	AccountID int auto_increment primary key,
     Email varchar(100),
     Username varchar(50),
     Fullname varchar(100),
     DepartmentID int,
     PositionID int,
-    Create_Date datetime,
-    foreign key (DepartmentID) references Department(Department_id),
-    foreign key (PositionID) references `Position`(Position_id)
+    CreateDate datetime,
+    foreign key (DepartmentID) references Department(DepartmentID),
+    foreign key (PositionID) references `Position`(PositionID)
 );
 
 -- select * from `Account`;
