@@ -1,0 +1,128 @@
+create database testing_system;
+use testing_system;
+
+create table Department(
+	Department_id int auto_increment primary key,
+	Department_name varchar(100)	
+);
+insert into Department(Department_name)
+values ('Design'),('Sales'),('Marketing'),('IT');
+
+select * from Department; 	 
+
+
+-- /*drop table if exists `Position`;*/
+-- /*truncate table Department;*/
+
+
+create table `Position`(
+	Position_id int auto_increment primary key,
+    Position_name varchar(100)
+);
+insert into `Position`(Position_name)
+values ('Dev'), ('Test'), ('Scrum Master'), ('PM');
+
+-- select * from `Position`;
+
+create table `Account`(
+	Account_id int auto_increment primary key,
+    Email varchar(100),
+    Username varchar(50),
+    Fullname varchar(100),
+    DepartmentID int,
+    PositionID int,
+    Create_Date datetime,
+    foreign key (DepartmentID) references Department(Department_id),
+    foreign key (PositionID) references `Position`(Position_id)
+);
+
+-- select * from `Account`;
+
+create table `Group`(
+	GroupID int auto_increment primary key,
+    GroupName varchar(100), 
+    CreatorID int,
+    CreateDate date
+);
+
+create table GroupAccount(
+	GroupID int,
+    AccountID int,
+    JoinDate datetime
+    );
+    
+create table TypeQuestion(
+	TypeID int auto_increment primary key,
+    TypeName varchar(500)
+    );
+
+insert into TypeQuestion(TypeName)
+values ('Essay'), ('Multiple-Choice');
+
+select * from TypeQuestion;
+
+create table CategoryQuestion(
+	CategoryID int auto_increment primary key,
+    CategoryName varchar(200)
+);
+
+insert into CategoryQuestion(CategoryName)
+values ('Jave'),('Net'),('SQL'),('Postman'),('Ruby');
+
+select * from CategoryQuestion;
+
+create table Question(
+	QuestionID int auto_increment primary key,
+    Content varchar(500),
+    CategoryID int,
+    TypeID int,
+    CreatorID int,
+    CreateDate date,
+    foreign key (CategoryID) references CategoryQuestion(CategoryID)
+);
+insert into Question(QuestionID)
+values ('1'), ('2');
+
+select * from Question;
+
+
+create table Answer(
+	AnswerID int auto_increment primary key,
+    Content varchar(500),
+    QuestionID int,
+--     foreign key (QuestionID) references Question(QuestionID),
+    isCorrect boolean not null default false    -- bool: đáp án đúng or sai
+);
+
+
+insert into Answer(Content, QuestionID, isCorrect)
+values ('Dap an dung',1, true),('Dap an sai',0, false);
+
+select 
+	AnswerID,
+    QuestionID,
+    case when isCorrect then '1' else '0' end as TrangThai
+from Answer;
+
+-- drop table if exists Answer;a
+
+
+create table Exam(
+	ExamID int auto_increment primary key,
+    `Code` int,
+    Title varchar(200),
+    CategoryID int,
+    Duration datetime,
+    CreatorID int,
+    CreateDate date
+);
+
+create table ExamQuestion(
+	ExamID int,
+    foreign key (ExamID) references Exam(ExamID),
+    QuestionID int
+);
+
+select * from Exam;
+select * from ExamQuestion;
+
