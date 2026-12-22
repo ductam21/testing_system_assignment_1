@@ -12,9 +12,9 @@ create table if not exists Trainee(
     TrainingClass int,
     Evaluation_Notes varchar(200)
 );
-INSERT INTO Trainee
+insert into Trainee
     (FullName, BirthDate, Gender, ET_IQ, ET_Gmath, ET_English, TrainingClass, Evaluation_Notes)
-VALUES
+values
     ('Nguyen Van A', '2002-05-14', 'male', 15, 17, 42, 1, 'Xuat sac'),
     ('Tran Van B', '2001-09-22', 'male', 18, 16, 45, 1, 'Can hoc hoi them'),
     ('Nguyen Van B', '2003-01-08', 'unknown', 12, 14, 38, 2, 'Dang theo doi');
