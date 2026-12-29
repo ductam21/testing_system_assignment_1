@@ -30,4 +30,20 @@ truncate table Trainee;
 select * from Trainee
 where ET_IQ between 0 and 20
 and	ET_Gmath between 0 and 20
-and ET_English between 0 and 20;
+and ET_English between 0 and 50;
+
+select * from Trainee
+where ET_IQ > 10
+and   ET_Gmath > 10
+and   ET_English > 25
+order by month(BirthDate);
+
+
+select month(BirthDate), group_concat(FullName)
+from Trainee
+where ET_IQ > 10
+and   ET_Gmath > 10
+and ET_English > 25 
+group by month(BirthDate);
+
+
